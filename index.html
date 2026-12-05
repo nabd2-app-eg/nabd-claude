@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https:;">
+    <meta name="author" content="م / عبدالرحمن قطب الدبيس - eng.abdelrahman aldebias">
+    <meta name="description" content="تطبيق فهرس نبض للقرآن الكريم - مجاني لوجه الله تعالى - حقوق الملكية الفكرية محفوظة لـ م / عبدالرحمن قطب الدبيس">
+    <title>فهرس نبض للقرآن الكريم | v1.1.0</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#047857">
+    <link rel="icon" href="icons/logo.svg">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="bismillah">﴿ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴾</div>
+        <div class="header-title-row">
+            <img src="icons/logo.svg" alt="شعار نبض" width="64" height="64" style="border-radius:16px"><h1 class="app-title">فهرس «نبض» للقرآن الكريم</h1>
+            <span class="version-badge">Version 1.1.0</span>
+        </div>
+        <div class="author-banner">
+            تصميم وتطوير: <strong>م / عبدالرحمن قطب الدبيس</strong> (eng.abdelrahman aldebias) — وقف خيري مجاني لوجه الله تعالى
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="stats-grid" aria-label="إحصائيات القرآن الكريم">
+            <div class="stat-card">
+                <div class="stat-num">114</div>
+                <div class="stat-label">عدد السور الكريمة</div>
+            </div>
+            <div class="stat-card gold">
+                <div class="stat-num">6,236</div>
+                <div class="stat-label">عدد الآيات (عد الكوفي)</div>
+            </div>
+            <div class="stat-card teal">
+                <div class="stat-num">30</div>
+                <div class="stat-label">عدد الأجزاء</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">86 / 28</div>
+                <div class="stat-label">مكية / مدنية</div>
+            </div>
+            <div class="stat-card gold">
+                <div class="stat-num">604</div>
+                <div class="stat-label">صفحات المصحف الشريف</div>
+            </div>
+        </section>
+
+        <section class="bookmark-bar">
+            <div class="bookmark-info" id="bookmarkText">جاري التحميل...</div>
+            <div class="bookmark-actions">
+                <button type="button" class="btn btn-danger hidden" id="clearBookmarkBtn">مسح العلامة</button>
+                <button type="button" class="btn btn-outline" id="aboutBtn">حول التطبيق والشروط والأحكام</button>
+            </div>
+        </section>
+
+        <nav class="tabs-bar" aria-label="أقسام الفهرس">
+            <button type="button" class="tab-btn active" id="tab-surahs">📖 فهرس السور (114)</button>
+            <button type="button" class="tab-btn" id="tab-juz">📑 فهرس الأجزاء (30)</button>
+            <button type="button" class="tab-btn" id="tab-sajdah">🕌 مواضع السجدات (15)</button>
+            <button type="button" class="tab-btn" id="tab-mushaf">📜 مصحف المدينة</button>
+            <button type="button" class="tab-btn" id="tab-audio">🎧 التلاوة (خالد الجليل)</button>
+            <button type="button" class="tab-btn" id="tab-tasmee">🎙️ التسميع</button>
+            <button type="button" class="tab-btn" id="tab-archive">🗂️ أرشيف التسجيلات</button>
+        </nav>
+
+        <section id="section-surahs">
+            <div class="controls-panel">
+                <div class="search-row">
+                    <input type="text" id="searchInput" class="search-input" placeholder="ابحث باسم السورة (مثل: الكهف، يس) أو رقم السورة أو رقم الصفحة...">
+                    <select id="typeFilter" class="filter-select" aria-label="تصفية حسب نوع النزول">
+                        <option value="all">كل السور (مكية ومدنية)</option>
+                        <option value="مكية">السور المكية (86)</option>
+                        <option value="مدنية">السور المدنية (28)</option>
+                    </select>
+                    <select id="juzFilter" class="filter-select" aria-label="تصفية حسب الجزء">
+                        <option value="all">كل الأجزاء (1 - 30)</option>
+                    </select>
+                </div>
+                <div class="search-row" style="margin-bottom: 0; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-outline" id="favFilterBtn">☆ المفضلة فقط</button>
+                        <button type="button" class="btn btn-outline" id="resetFiltersBtn">إعادة ضبط البحث</button>
+                        <button type="button" class="btn btn-primary" id="exportBtn">حفظ نسخة احتياطية</button>
+                        <button type="button" class="btn btn-gold" id="importBtn">استعادة نسخة</button>
+                        <input type="file" id="importFile" accept=".json" class="hidden">
+                    </div>
+                    <div id="resultsCount" style="font-weight: bold; color: #064e3b; font-size: 0.9rem;"></div>
+                </div>
+            </div>
+
+            <div class="cards-grid" id="surahsGrid"></div>
+        </section>
+
+        <section id="section-juz" class="hidden">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم الجزء</th>
+                            <th>اسم الجزء</th>
+                            <th>بداية الجزء (السورة والآية)</th>
+                            <th>رقم الصفحة</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="juzTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="section-sajdah" class="hidden">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>م</th>
+                            <th>اسم السورة</th>
+                            <th>رقم الآية</th>
+                            <th>الجزء والصفحة</th>
+                            <th>ملاحظة فقهية</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sajdahTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    <section id="section-mushaf" class="hidden nabd-sec"></section>
+        <section id="section-audio" class="hidden nabd-sec"></section>
+        <section id="section-tasmee" class="hidden nabd-sec"></section>
+        <section id="section-archive" class="hidden nabd-sec"></section>
+    </main>
+
+    <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">حول التطبيق وحقوق الملكية الفكرية</div>
+                <button type="button" class="close-btn" id="closeModalBtn">✕</button>
+            </div>
+            <div style="line-height: 1.8; color: #1f2937;">
+                <p><strong>اسم التطبيق:</strong> فهرس نبض للقرآن الكريم</p>
+                <p><strong>رقم الإصدار:</strong> Version 1.1.0 (2026)</p>
+                <p><strong>المصمم والمطور:</strong> م / عبدالرحمن قطب الدبيس (eng.abdelrahman aldebias)</p>
+                <hr style="margin: 12px 0; border: 0; border-top: 1px solid #e5e7eb;">
+                <p style="background: #fffbeb; padding: 10px; border-radius: 8px; border-right: 4px solid #f59e0b;">
+                    <strong>بيان الوقف والملكية الفكرية:</strong><br>
+                    هذا العمل صدقة جارية ووقف خيري مجاني لوجه الله تعالى، يُسمح بنشره ومشاركته مجاناً للجميع دون أي مقابل مادي، مع الاحتفاظ الكامل بحقوق الملكية الفكرية والتصميم للمهندس <strong>م / عبدالرحمن قطب الدبيس</strong> وعدم حذف اسمه أو نسب العمل لغيره.
+                </p>
+                <p><strong>نبذة:</strong> «نبض» تطبيق مجاني يعمل دون إنترنت بعد التحميل الأول: فهرس السور والأجزاء والسجدات، مصحف المدينة، التلاوة، التسميع وأرشيف تسجيلاتك.</p><p><strong>الشروط والأحكام:</strong> (1) مجاني لوجه الله ولا يجوز بيعه. (2) يجوز نشره دون تعديل مع بقاء اسم المطوّر. (3) التسجيلات تُحفظ على جهازك فقط ولا تُرفع لأي خادم. (4) الملاحظات للمراجعة الشخصية ولا تغني عن معلّم مجاز. (5) المرجع عند الاختلاف المصحف المطبوع. (6) حقوق التلاوة والصور لأصحابها.</p><p style="margin-top: 10px; text-align: center; font-weight: bold; color: #064e3b;">
+                    نسألكم الدعاء لنا ولوالدينا بصالح الأعمال وحسن الخاتمة.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="footer-dua">﴿ رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ ﴾ — نسألكم الدعاء لصالح الأعمال</div>
+        <div class="footer-rights">
+            جميع الحقوق الفكرية محفوظة © 2026 | تصميم وتطوير: <strong>م / عبدالرحمن قطب الدبيس</strong> (eng.abdelrahman aldebias) — الإصدار v1.1.0
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/nabd.js"></script>
+</body>
+</html>
